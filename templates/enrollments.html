@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Enrollments</h2>
+<a href="{{ url_for('courses') }}" class="btn btn-secondary mb-3">Back to Courses</a>
+<a href="{{ url_for('logout') }}" class="btn btn-danger mb-3">Logout</a>
+
+<ul class="list-group">
+  {% for enrollment in enrollments %}
+  <li class="list-group-item">
+    {{ enrollment.course.name }} - Enrolled on {{ enrollment.date.strftime("%Y-%m-%d %H:%M") }}
+  </li>
+  {% else %}
+  <li class="list-group-item">No enrollments yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

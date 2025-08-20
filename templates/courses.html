@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Courses</h2>
+<a href="{{ url_for('my_enrollments') }}" class="btn btn-info mb-3">My Enrollments</a>
+<a href="{{ url_for('logout') }}" class="btn btn-danger mb-3">Logout</a>
+
+<ul class="list-group">
+  {% for course in courses %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ course.name }}</strong><br>
+      <small>{{ course.description }}</small>
+    </div>
+    {% if course.id in enrolled %}
+      <span class="badge bg-success">Enrolled</span>
+    {% else %}
+      <a href="{{ url_for('enroll', course_id=course.id) }}" class="btn btn-primary btn-sm">Enroll</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
